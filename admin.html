@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Admin PPDB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+:root{
+  --primary:#1e293b;
+  --secondary:#334155;
+  --accent:#16a34a;
+  --danger:#dc2626;
+  --warning:#f59e0b;
+  --bg:#f1f5f9;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:var(--bg);
+}
+
+/* NAV */
+nav{
+  background:var(--primary);
+  padding:15px 8%;
+  display:flex;
+  align-items:center;
+}
+.logo-container{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#fff;
+  font-size:20px;
+  font-weight:600;
+}
+.logo-container img{width:40px}
+
+/* LOGIN */
+.login-wrapper{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.login-card{
+  width:100%;
+  max-width:380px;
+  background:#fff;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 15px 35px rgba(0,0,0,.1);
+}
+.login-card h2{
+  text-align:center;
+  color:var(--primary);
+}
+input,select{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid #ddd;
+}
+button{
+  border:none;
+  border-radius:8px;
+  padding:10px;
+  cursor:pointer;
+  font-weight:600;
+}
+.login-btn{
+  background:var(--primary);
+  color:#fff;
+}
+
+/* DASHBOARD */
+.dashboard{display:none}
+
+.sidebar{
+  position:fixed;
+  left:0;
+  top:0;
+  width:230px;
+  height:100vh;
+  background:var(--primary);
+  color:#fff;
+  padding:25px;
+}
+.sidebar button{
+  width:100%;
+  background:var(--danger);
+  color:#fff;
+  margin-top:20px;
+}
+
+.main{
+  margin-left:230px;
+  padding:30px;
+}
+
+/* STATS */
+.stats{
+  display:flex;
+  gap:20px;
+  margin-bottom:20px;
+}
+.stat-card{
+  flex:1;
+  background:#fff;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 8px 20px rgba(0,0,0,.05);
+}
+.stat-card h4{
+  margin:0;
+  color:#64748b;
+}
+.stat-card h2{
+  margin-top:6px;
+  color:var(--accent);
+}
+
+/* FILTER */
+.filter-box{
+  display:flex;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+/* TABLE */
+.table-card{
+  background:#fff;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 8px 20px rgba(0,0,0,.05);
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+th,td{
+  padding:12px;
+}
+th{
+  background:var(--secondary);
+  color:#fff;
+}
+tr:hover{
+  background:#f8fafc;
+}
+.hapus{
+  background:var(--warning);
+  color:#fff;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo-container">
+    <img src="logo.jpeg">
+    <span>Sekolah Islam Terpadu</span>
+  </div>
+</nav>
+
+<!-- LOGIN -->
+<div class="login-wrapper" id="loginBox">
+  <div class="login-card">
+    <h2>Login Admin</h2>
+    <input type="email" id="email" placeholder="Email Admin">
+    <input type="password" id="password" placeholder="Password">
+    <button class="login-btn" id="loginBtn">Login</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="adminBox">
+  <div class="sidebar">
+    <h3>PPDB ADMIN</h3>
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <div class="main">
+    <h2>Dashboard PPDB</h2>
+
+    <!-- STAT -->
+    <div class="stats">
+      <div class="stat-card">
+        <h4>Total Pendaftar</h4>
+        <h2 id="totalData">0</h2>
+      </div>
+    </div>
+
+    <!-- FILTER + SEARCH -->
+    <div class="filter-box">
+      <select id="filterJenjang">
+        <option value="all">Semua Jenjang</option>
+        <option value="SD">SD</option>
+        <option value="SMP">SMP</option>
+        <option value="SMA">SMA</option>
+      </select>
+
+      <input type="text" id="searchNama" placeholder="Cari nama siswa...">
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>TTL</th>
+            <th>JK</th>
+            <th>Jenjang</th>
+            <th>WhatsApp</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="data"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } 
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getDatabase, ref, onValue, remove } 
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+/* CONFIG */
+const firebaseConfig = {
+  apiKey: "AIzaSyDLhXQsPdNJ5CKoz_aauItAiriPbE9hVGI",
+  authDomain: "mdta-baitul-qur.firebaseapp.com",
+  databaseURL: "https://mdta-baitul-qur-default-rtdb.firebaseio.com",
+  projectId: "mdta-baitul-qur",
+  storageBucket: "mdta-baitul-qur.appspot.com",
+  messagingSenderId: "156733732709",
+  appId: "1:156733732709:web:33e29f5686b2a020e6538c"
+};
+
+/* INIT */
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+/* ELEMENT */
+const loginBox = document.getElementById("loginBox");
+const adminBox = document.getElementById("adminBox");
+const filterJenjang = document.getElementById("filterJenjang");
+const searchNama = document.getElementById("searchNama");
+
+/* ADMIN */
+const adminEmails = [
+  "radendandi08@gmail.com",
+  "desantaradendandi@gmail.com"
+];
+
+/* AUTH */
+onAuthStateChanged(auth,user=>{
+  if(!user){
+    loginBox.style.display="flex";
+    adminBox.style.display="none";
+    return;
+  }
+  if(adminEmails.includes(user.email)){
+    loginBox.style.display="none";
+    adminBox.style.display="block";
+    loadData();
+  }else{
+    alert("Bukan admin");
+    signOut(auth);
+  }
+});
+
+/* LOGIN */
+loginBtn.onclick=()=>{
+  signInWithEmailAndPassword(auth,email.value,password.value)
+  .catch(err=>alert("Login gagal: "+err.message));
+};
+
+/* LOGOUT */
+logoutBtn.onclick=()=>signOut(auth);
+
+/* LOAD + FILTER + SEARCH */
+function loadData(){
+  onValue(ref(db,"pendaftaran"),snap=>{
+    const data=snap.val();
+    let html="";
+    let total=0;
+    const filter=filterJenjang.value;
+    const keyword=searchNama.value.toLowerCase();
+
+    if(data){
+      for(let id in data){
+        const nama=data[id].nama.toLowerCase();
+
+        if(filter!=="all" && data[id].jenjang!==filter) continue;
+        if(keyword && !nama.includes(keyword)) continue;
+
+        total++;
+        html+=`
+        <tr>
+          <td>${data[id].nama}</td>
+          <td>${data[id].ttl}</td>
+          <td>${data[id].jk}</td>
+          <td>${data[id].jenjang}</td>
+          <td>${data[id].wa}</td>
+          <td><button class="hapus" onclick="hapus('${id}')">Hapus</button></td>
+        </tr>`;
+      }
+    }
+
+    if(total===0){
+      html="<tr><td colspan='6'>Data tidak ditemukan</td></tr>";
+    }
+
+    document.getElementById("data").innerHTML=html;
+    document.getElementById("totalData").innerText=total;
+  });
+}
+
+filterJenjang.onchange=loadData;
+searchNama.onkeyup=loadData;
+
+/* DELETE */
+window.hapus=id=>{
+  if(confirm("Hapus data ini?")){
+    remove(ref(db,"pendaftaran/"+id));
+  }
+};
+</script>
+
+</body>
+</html>

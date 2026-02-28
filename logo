@@ -1,0 +1,12 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="100" cy="100" r="95" fill="#065f46" stroke="#d1fae5" stroke-width="6"/>
+  <text x="100" y="90" text-anchor="middle" fill="white" font-size="22" font-family="Arial" font-weight="bold">
+    DTA
+  </text>
+  <text x="100" y="115" text-anchor="middle" fill="white" font-size="14">
+    BAITUL QUR'AN
+  </text>
+  <text x="100" y="135" text-anchor="middle" fill="#a7f3d0" font-size="12">
+    AS-SYIFAA
+  </text>
+</svg>

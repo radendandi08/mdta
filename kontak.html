@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kontak & Bantuan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+.,l,lll,,,,,k<,,,,,,,,,p,
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI", Arial, sans-serif;
+  background:#f4f7f6;
+  color:#2c2c2c;
+}
+nav{
+  background:#0f5132;
+  padding:15px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo-container{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#fff;
+  font-size:22px;
+  font-weight:700;
+}
+
+.logo-container img{
+  width:45px;
+  height:45px;
+  object-fit:contain;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:20px;
+  margin:0;
+  padding:0;
+}
+
+nav ul li a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+}
+
+nav ul li a:hover{
+  text-decoration:underline;
+}
+
+header{
+  background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)), url('admin.jpeg');
+  background-size:cover;
+  background-position:center;
+  color:#fff;
+  padding:70px 20px;
+  text-align:center;
+}
+header h1{
+  font-size:38px;
+  margin-bottom:10px;
+}
+header p{
+  font-size:18px;
+  max-width:800px;
+  margin:auto;
+}
+.container{
+  max-width:900px;
+  margin:50px auto;
+  padding:20px;
+}
+.info-box{
+  background:#fff;
+  padding:35px 30px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+  margin-bottom:40px;
+  text-align:center;
+}
+.info-box h2{
+  color:#0f5132;
+  margin-bottom:15px;
+}
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+.contact-card{
+  background:#fff;
+  border-radius:16px;
+  padding:35px 25px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+  transition:.3s ease;
+}
+.contact-card:hover{
+  transform:translateY(-6px);
+}
+.contact-card h3{
+  color:#0f5132;
+  margin-bottom:15px;
+}
+.contact-card p{
+  margin-bottom:20px;
+  font-size:15px;
+}
+.contact-card a{
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:10px;
+  text-decoration:none;
+  color:#fff;
+  font-weight:600;
+}
+.whatsapp{
+  background:#25D366;
+}
+.instagram{
+  background:#E1306C;
+}
+.contact-card a:hover{
+  opacity:.85;
+}
+footer{
+  margin-top:70px;
+  background:#0f5132;
+  color:#fff;
+  text-align:center;
+  padding:20px;
+  font-size:14px;
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo-container">
+    <img src="logo.jpeg" alt="Logo Sekolah">
+    <span>Sekolah Islam Terpadu</span>
+  </div>
+
+  <ul>
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="profil.html">Profil</a></li>
+    <li><a href="program.html">Program</a></li>
+    <li><a href="pendaftaran.html">Pendaftaran</a></li>
+    <li><a href="kontak.html">Kontak</a></li>
+    <li><a href="admin.html">Akses Admin</a></li>
+  </ul>
+</nav>
+
+<header>
+  <h1>Kontak & Bantuan</h1>
+  <p>Apabila terdapat informasi yang belum dipahami atau membutuhkan penjelasan lebih lanjut, silakan hubungi kami melalui kontak resmi di bawah ini.</p>
+</header>
+
+<div class="container">
+
+  <div class="info-box">
+    <h2>Butuh Bantuan?</h2>
+    <p>Kami siap membantu Anda terkait informasi pendaftaran, program sekolah, maupun layanan lainnya. Jangan ragu untuk menghubungi kami melalui WhatsApp atau Instagram resmi sekolah.</p>
+  </div>
+
+  <div class="contact-grid">
+
+    <div class="contact-card">
+      <h3>WhatsApp</h3>
+      <p>Gunakan WhatsApp untuk bertanya langsung kepada admin sekolah mengenai informasi yang belum jelas.</p>
+      <a href="https://wa.me/628889071715" target="_blank" class="whatsapp">Hubungi via WhatsApp</a>
+    </div>
+
+    <div class="contact-card">
+      <h3>Instagram</h3>
+      <p>Kunjungi dan kirim pesan melalui Instagram resmi sekolah untuk mendapatkan informasi terbaru.</p>
+      <a href="https://instagram.com/mdta_baitul_quran_asyifa" target="_blank" class="instagram">Kunjungi Instagram</a>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Sekolah Islam Terpadu | Kontak & Bantuan</p>
+</footer>
+
+</body>
+</html>

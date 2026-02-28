@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil Sekolah Islami</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #f4f6f5;
+            color: #2c2c2c;
+        }
+        nav{
+           background:#0f5132;
+           padding:15px 8%;
+           display:flex;
+           justify-content:space-between;
+           align-items:center;
+           position:sticky;
+           top:0;
+           z-index:1000;
+        }
+
+        .logo-container{
+         display:flex;
+         align-items:center;
+         gap:12px;
+         color:#fff;
+         font-size:22px;
+         font-weight:700;
+        }
+
+      .logo-container img{
+          width:45px;
+          height:45px;
+          object-fit:contain;
+        }
+
+        nav ul{
+           list-style:none;
+           display:flex;
+           gap:20px;
+           margin:0;
+           padding:0;
+       }
+
+       nav ul li a{
+           color:#fff;
+           text-decoration:none;
+           font-weight:500;
+       }
+
+        nav ul li a:hover{
+           text-decoration:underline;
+       }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('wa 8.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 18px;
+            font-style: italic;
+        }
+        nav {
+            background-color: #0f5132;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        nav a:hover {
+            background-color: #198754;
+        }
+        section {
+            padding: 60px 10%;
+        }
+        section h2 {
+            color: #0f5132;
+            margin-bottom: 20px;
+        }
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            color: #198754;
+        }
+      .slider {
+         overflow: hidden;
+         width: 100%;
+         padding: 30px 0;
+        }
+
+.slider-track {
+  display: flex;
+  gap: 20px;
+  animation: slideX 10s linear infinite;
+
+}
+
+.slider-track img {
+  width: 220px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  flex-shrink: 0;
+}
+
+/* ANIMASI GESER X (3 detik per perpindahan terasa halus) */
+@keyframes slideX {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+        footer {
+            background-color: #0f5132;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        footer p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<nav>
+  <div class="logo-container">
+    <img src="logo.jpeg" alt="Logo Sekolah">
+    <span>Sekolah Islam Terpadu</span>
+  </div>
+
+  <ul>
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="profil.html">Profil</a></li>
+    <li><a href="program.html">Program</a></li>
+    <li><a href="pendaftaran.html">Pendaftaran</a></li>
+    <li><a href="kontak.html">Kontak</a></li>
+    <li><a href="admin.html">Akses Admin</a></li>
+  </ul>
+</nav>
+
+<header>
+    <h1>Sekolah Islam Terpadu</h1>
+    <p>Mencetak Generasi Berilmu, Beriman, dan Berakhlak Mulia</p>
+</header>
+
+<section id="tentang">
+    <h2>Tentang Sekolah</h2>
+    <p>Sekolah Islam Terpadu mdta_baitul_quran_asyifa adalah lembaga pendidikan yang mengintegrasikan ilmu pengetahuan umum dengan nilai-nilai Islam. Kami berkomitmen membentuk peserta didik yang cerdas secara akademik, kuat dalam iman, serta berakhlak Qurani.</p>
+</section>
+<div class="slider">
+  <div class="slider-track">
+    <img src="wa 1.jpeg">
+    <img src="wa 2.jpeg">
+    <img src="wa 5.jpeg">
+    <img src="wa 6.jpeg">
+    <img src="wa 7.jpeg">
+    <img src="wa 8.jpeg">
+    <img src="wa 9.jpeg">
+    <img src="wa 10.jpeg">
+    <img src="wa 11.jpeg">
+    <img src="wa 12.jpeg">
+  </div>
+</div>
+
+<section id="visi">
+    <h2>Visi & Misi</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Visi</h3>
+            <p>Menjadi sekolah unggulan dalam membentuk generasi Islami yang berprestasi dan berdaya saing global.</p>
+        </div>
+        <div class="card">
+            <h3>Misi</h3>
+            <ul>
+                <li>Menanamkan aqidah Islam yang kuat</li>
+                <li>Mengembangkan potensi akademik dan non-akademik</li>
+                <li>Membiasakan akhlak mulia dalam kehidupan sehari-hari</li>
+                <li>Mengintegrasikan IPTEK dan IMTAQ</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="program">
+    <h2>Program Unggulan</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Tahfidz Al-Qur'an</h3>
+            <p>Pembinaan hafalan Al-Qur'an secara bertahap dan terstruktur.</p>
+        </div>
+        <div class="card">
+            <h3>Pembiasaan Ibadah</h3>
+            <p>Sholat berjamaah, dzikir harian, dan adab Islami.</p>
+        </div>
+        <div class="card">
+            <h3>Akademik</h3>
+            <p>Pembelajaran modern berbasis teknologi dan kurikulum nasional.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Sekolah Islam Terpadu</p>
+    <p>Berilmu • Beriman • Berakhlak</p>
+</footer>
+
+</body>
+</html>
+

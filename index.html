@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Website Resmi Sekolah Islam Terpadu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#f4f7f6;
+  color:#2c2c2c;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  background:#0f5132;
+  padding:15px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo-container{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#fff;
+  font-size:22px;
+  font-weight:700;
+}
+
+.logo-container img{ 
+  width:45px;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:20px;
+}
+
+nav ul li a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+}
+
+nav ul li a:hover{
+  text-decoration:underline;
+}
+
+/* ===== HERO ===== */
+header{
+  background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)), url('wa 2.jpeg');
+  background-size:cover;
+  background-position:center;
+  color:#fff;
+  padding:140px 8% 120px;
+}
+
+header h1{
+  font-size:42px;
+  max-width:720px;
+}
+
+header p{
+  margin:20px 0 30px;
+  font-size:18px;
+}
+
+header a{
+  background:#ffc107;
+  color:#000;
+  padding:14px 26px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* ===== SECTION ===== */
+section{
+  padding:80px 8%;
+}
+
+section h2{
+  color:#0f5132;
+  font-size:32px;
+  margin-bottom:20px;
+}
+
+/* ===== PROFIL ===== */
+.profile{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+
+.profile img{
+  width:100%;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+/* ===== PROGRAM ===== */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:#fff;
+  padding:25px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+.card h3{
+  color:#198754;
+  margin-bottom:10px;
+}
+
+/* ===== PENDAFTARAN ===== */
+.cta{
+  background:#0f5132;
+  color:#fff;
+  text-align:center;
+  border-radius:20px;
+}
+
+.cta a{
+  display:inline-block;
+  margin-top:20px;
+  background:#ffc107;
+  color:#000;
+  padding:14px 26px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* ===== KONTAK ===== */
+.kontak p{
+  font-size:18px;
+  margin:10px 0;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#0f5132;
+  color:#fff;
+  text-align:center;
+  padding:25px;
+  margin-top:50px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  nav ul{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  header h1{
+    font-size:34px;
+  }
+
+  .profile{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="logo-container">
+    <img src="logo.jpeg" alt="Logo Sekolah">
+    <span>Sekolah Islam Terpadu</span>
+  </div>
+
+  <ul>
+    <li><a href="profil.html">Profil</a></li>
+    <li><a href="program.html">Program</a></li>
+    <li><a href="pendafaran.html">Pendaftaran</a></li>
+    <li><a href="kontak.html">Kontak</a></li>
+    <li><a href="admin.html">Akes Admin</a></li>
+
+  </ul>
+</nav>
+
+<!-- ===== BERANDA ===== -->
+<header id="beranda">
+  <h1>Mewujudkan Generasi Beriman, Berilmu, dan Berakhlak Mulia</h1>
+  <p>Sekolah Islam Terpadu yang mengintegrasikan pendidikan akademik dan nilai keislaman.</p>
+  <a href="pendafaran.html">Daftar Sekarang</a>
+</header>
+
+<!-- ===== PROFIL ===== -->
+<section id="profil">
+  <h2>Profil Sekolah</h2>
+  <div class="profile">
+    <div>
+      <p>
+        Sekolah Islam Terpadu berkomitmen mencetak generasi unggul dalam akademik,
+        beriman kuat, dan berakhlak mulia melalui pendidikan modern berbasis nilai Islam.
+      </p>
+    </div>
+    <img src="wa 10.jpeg" alt="Sekolah">
+  </div>
+</section>
+
+<!-- ===== PROGRAM ===== -->
+<section id="program">
+  <h2>Program Unggulan</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Tahfidz Al-Qur’an</h3>
+      <p>Pembinaan hafalan Al-Qur'an secara bertahap dan terarah.</p>
+    </div>
+    <div class="card">
+      <h3>Akademik Unggul</h3>
+      <p>Kurikulum nasional dengan metode pembelajaran modern.</p>
+    </div>
+    <div class="card">
+      <h3>Pembiasaan Ibadah</h3>
+      <p>Penanaman nilai keislaman dalam kehidupan sehari-hari.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PENDAFTARAN ===== -->
+<section id="pendaftaran" class="cta">
+  <h2>Pendaftaran Peserta Didik Baru</h2>
+  <p>Bergabunglah bersama kami untuk mencetak generasi Islami yang unggul.</p>
+  <a href="kontak.html">Hubungi Kami</a>
+</section>
+
+<!-- ===== KONTAK ===== -->
+<section id="kontak" class="kontak">
+  <h2>Kontak Kami</h2>
+  <p>📞 WhatsApp : 689618274534</p>
+  <p>📸 Instagram : @sekolahislamterpadu</p>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>&copy; 2026 Sekolah Islam Terpadu | Website Resmi</p>
+</footer>
+
+</body>
+</html>
